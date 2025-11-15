@@ -47,7 +47,6 @@ public class PetController {
     @GetMapping("/{id}")
     public PetResponseDto buscarPorId(@PathVariable UUID id) {
         return petService.bucarPetPorId(id);
-
     }
 
     @GetMapping("/by-ids")

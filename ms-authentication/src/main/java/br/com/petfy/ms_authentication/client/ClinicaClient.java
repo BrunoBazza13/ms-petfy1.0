@@ -1,5 +1,6 @@
 package br.com.petfy.ms_authentication.client;
 
+import br.com.petfy.ms_authentication.dto.EnderecoRequest;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,6 +12,6 @@ public interface ClinicaClient {
 
     @PostMapping("/clinica/veterinarios")
     ResponseEntity<Void> criarPerfilVeterinario(VeterinarioProfileRequest request);
-    record VeterinarioProfileRequest(String nome, String crmv, String uf, UUID usuarioId) {}
+    record VeterinarioProfileRequest(String nomeClinica, String crmv, String uf, UUID usuarioId, String nomeVeterinario, String cnpj, EnderecoRequest endereco) {}
 
 }

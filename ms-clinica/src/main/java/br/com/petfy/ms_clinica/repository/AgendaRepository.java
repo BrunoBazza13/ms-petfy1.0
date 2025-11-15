@@ -16,4 +16,12 @@ public interface AgendaRepository extends JpaRepository<Agenda, UUID> {
             LocalDateTime dataAtual
     );
 
+
+    List<Agenda> findByVeterinarioIdAndStatusAndDataHoraInicioBetweenOrderByDataHoraInicioAsc(
+            UUID veterinarioId,
+            Status status,
+            LocalDateTime dataInicio, // Início do dia (ex: 00:00:00)
+            LocalDateTime dataFim     // Fim do dia (ex: 23:59:59)
+    );
+
 }

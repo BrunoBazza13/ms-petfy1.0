@@ -1,16 +1,12 @@
 package br.com.petfy.ms_authentication.controller;
 
 
-import br.com.petfy.ms_authentication.dto.AuthenticationDTO;
-import br.com.petfy.ms_authentication.dto.LoginResponseDTO;
-import br.com.petfy.ms_authentication.dto.TutorCadastroRequest;
-import br.com.petfy.ms_authentication.dto.VeterinarioCadastroRequest;
+import br.com.petfy.ms_authentication.dto.*;
 import br.com.petfy.ms_authentication.infra.security.TokenService;
 import br.com.petfy.ms_authentication.model.Usuario;
+import br.com.petfy.ms_authentication.service.EmailService;
 import br.com.petfy.ms_authentication.service.UsuarioService;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
-import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -36,6 +32,9 @@ public class AuthenticationController {
 
     @Autowired
     private UsuarioService usuarioService;
+
+    @Autowired
+    private EmailService emailService;
 
     /*RF 02: O sistema deve validar que a senha tenha pelo menos 8 caracteres,
     contendo letra maiúscula, minúscula, número e caractere especialx
@@ -66,7 +65,7 @@ public class AuthenticationController {
         }
 
         try {
-            usuarioService.verifyUser(token); // (Certifique-se que este método existe no seu service)
+            emailService.verifyUser(token); // (Certifique-se que este método existe no seu service)
 
             return "registrationSuccessful";
 
@@ -79,8 +78,9 @@ public class AuthenticationController {
     @ResponseBody
     @PostMapping("/cadastro/veterinario")
     //@CircuitBreaker(name = "", fallbackMethod = "erroAoCadastrarVeterinario")
-    public ResponseEntity<String> cadastrarVeterinario(@RequestBody @Valid VeterinarioCadastroRequest dadosVeterinario) throws Exception {
-        usuarioService.cadastrarVeterinario(dadosVeterinario);
+    public ResponseEntity<String> cadastrarVeterinario(@RequestBody @Valid CadastroCompletoRequest dadosVeterinario) throws Exception {
+       // usuarioService.cadastrarVeterinario(dadosVeterinario);
+        usuarioService.cadastrarDonoDeClinicaCompleto(dadosVeterinario);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 

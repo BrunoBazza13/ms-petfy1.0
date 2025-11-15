@@ -171,6 +171,7 @@ public class ClinicaService {
 
                     clinicasComDistancia.add(
                             new ClinicaProximaDTO(
+                                    clinica.getId(),
                                     clinica.getNome(),
                                     clinica.getEndereco(),
                                     veterinariosDto,

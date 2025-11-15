@@ -14,9 +14,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class AgendaService {
@@ -62,23 +64,27 @@ public class AgendaService {
         agendaRepository.saveAll(novosHorarios);
     }
 
-    public List<AgendaResponseDTO> buscarHorariosDisponiveis(UUID veterinarioId) {
 
-        try {
-            List<Agenda> horarios = agendaRepository.findByVeterinarioIdAndStatusAndDataHoraInicioAfterOrderByDataHoraInicioAsc(
-                    veterinarioId,
-                    Status.DISPONIVEL,
-                    LocalDateTime.now()
-            );
+    public List<AgendaResponseDTO> buscarHorariosDisponiveis(UUID veterinarioId, LocalDate dataAProcurar) {
 
-            return horarios.stream()
-                    .map(AgendaResponseDTO::new)
-                    .toList();
+        // Define o início do dia (00:00) e o fim do dia (23:59:59)
+        LocalDateTime dataInicio = dataAProcurar.atStartOfDay();
+        LocalDateTime dataFim = dataAProcurar.atTime(LocalTime.MAX);
 
-        } catch (Exception e) {
-            e.printStackTrace(); // loga no console
-            throw e; // deixa a exception subir para ver o stacktrace no log
-        }
+        // 1. Usa o método do repositório para filtrar pelo intervalo de datas
+        List<Agenda> horariosDisponiveis = agendaRepository
+                .findByVeterinarioIdAndStatusAndDataHoraInicioBetweenOrderByDataHoraInicioAsc(
+                        veterinarioId,
+                        Status.DISPONIVEL,
+                        dataInicio,
+                        dataFim
+                );
+
+        // 2. Converte a lista de entidades para a lista de DTOs de resposta
+        // O construtor do AgendaResponseDTO fará a separação do LocalDateTime
+        return horariosDisponiveis.stream()
+                .map(AgendaResponseDTO::new)
+                .collect(Collectors.toList());
 
     }
 

@@ -6,9 +6,11 @@ import br.com.petfy.ms_clinica.dto.agenda.AgendaResponseDTO;
 import br.com.petfy.ms_clinica.service.AgendaService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -33,8 +35,9 @@ public class AgendaController {
     }
 
     @GetMapping("/disponibilidade/{veterinario}")
-    public ResponseEntity<List<AgendaResponseDTO>> listarHorariosVagos(@PathVariable("veterinario") UUID veterinario) {
-        List<AgendaResponseDTO> horarios = agendaService.buscarHorariosDisponiveis(veterinario);
+    public ResponseEntity<List<AgendaResponseDTO>> listarHorariosVagos(@PathVariable("veterinario") UUID veterinario,
+                                                                       @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data) {
+        List<AgendaResponseDTO> horarios = agendaService.buscarHorariosDisponiveis(veterinario, data);
         return ResponseEntity.ok(horarios);
     }
 

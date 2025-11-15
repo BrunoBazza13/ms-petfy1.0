@@ -57,9 +57,10 @@ public class Usuario implements UserDetails {
 
     }
 
-    public Usuario() {
-        // Construtor vazio exigido pelo JPA
+    public Usuario(){
+
     }
+
 
     public Usuario(@NotBlank(message = "Email é obrigatório") @Email(message = "Formato de email inválido") String email, String encode) {
     }

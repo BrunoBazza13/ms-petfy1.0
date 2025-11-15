@@ -66,6 +66,8 @@ public class PetService {
 
         // 6. Associar a entidade Raca completa ao Pet (que já contém a Espécie)
         pet.setRaca(raca);
+        pet.setAlergia(pet.getAlergia());
+        pet.setDescricaoAlergia(pet.getDescricaoAlergia());
 
         // 7. Salvar o Pet no banco de dados
         Pet petSalvo = petRepository.save(pet);

@@ -3,10 +3,12 @@ package br.com.petfy.ms_clinica.controller;
 import br.com.petfy.ms_clinica.dto.agenda.AgendaDetalhadaDto;
 import br.com.petfy.ms_clinica.dto.agenda.AgendaRequestDTO;
 import br.com.petfy.ms_clinica.dto.agenda.AgendaResponseDTO;
+import br.com.petfy.ms_clinica.dto.cadastrocompleto.ClinicaProfileRequest;
 import br.com.petfy.ms_clinica.dto.clinica.*;
 import br.com.petfy.ms_clinica.dto.veterinatiodto.VeterinarioCadastroRequest;
 import br.com.petfy.ms_clinica.repository.VeterinarioRepository;
 import br.com.petfy.ms_clinica.service.AgendaService;
+import br.com.petfy.ms_clinica.service.CadastroCompleto;
 import br.com.petfy.ms_clinica.service.ClinicaService;
 import br.com.petfy.ms_clinica.service.VeterinarioService;
 import jakarta.validation.Valid;
@@ -36,6 +38,9 @@ public class ClinicaController {
     @Autowired
     private VeterinarioService veterinarioService;
 
+    @Autowired
+    private CadastroCompleto cadastroCompleto;
+
     @PostMapping("/cnpj")
     public ResponseEntity<?> cadastraClinica(@RequestBody @Valid ClinicaResquestDTO resquest,
                                              @RequestHeader("X-User-ID") String usuarioIdStr) throws IOException {
@@ -48,8 +53,8 @@ public class ClinicaController {
     }
 
     @PostMapping("/veterinarios") // jogar para veterinariocontrooler
-    public ResponseEntity<Void> criarPerfilVeterinario(@RequestBody VeterinarioCadastroRequest dados) {
-        veterinarioService.criarPerfil(dados);
+    public ResponseEntity<Void> criarPerfilVeterinario(@RequestBody ClinicaProfileRequest dados) throws IOException {
+        cadastroCompleto.criarClinicaCompleta(dados);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
