@@ -139,5 +139,56 @@ public class PetService {
         return new PetResponseDto(pet.getId(), pet.getNome(), pet.getPorte(), pet.getIdade(), pet.getSexo(), pet.getPeso(), pet.getAlergia(), pet.getDescricaoAlergia(), new RacaDto(pet.getRaca()));
     }
 
+    public List<PetResponseDto> buscarPetsPorUsuarioId(UUID usuarioId) {
+
+        // 1. PASSO DE TRADUÇÃO: Mapeia o ID do Login para o Objeto Tutor
+        Tutor tutor = tutorRepository.findByUsuarioId(usuarioId)
+                .orElseThrow(() -> new RuntimeException("Perfil de Tutor não encontrado para o usuário logado."));
+
+        if (tutor == null) {
+            // Se não encontrou o Tutor associado ao ID de Login, não há pets.
+            return List.of();
+        }
+
+        // 2. BUSCA OS PETS: Usa o objeto Tutor encontrado para buscar os Pets.
+        List<Pet> pets = petRepository.findByTutor(tutor);
+
+        // Mapeamento para DTO (implementação omitida, mas mantida)
+        return pets.stream()
+                .map(this::toResponseDTO)
+                .toList();
+    }
+
+    // Método auxiliar de mapeamento
+    private PetResponseDto toResponseDTO(Pet pet) {
+        // 1. Mapeia a Raca (entidade) para o RacaDto
+        RacaDto racaDto = mapRacaToDto(pet.getRaca());
+
+        // 2. Cria o PetResponseDto usando todos os 9 argumentos
+        return new PetResponseDto(
+                pet.getId(),
+                pet.getNome(),
+                pet.getPorte(),
+                pet.getIdade(),
+                pet.getSexo(),
+                pet.getPeso(),
+                pet.getAlergia(),
+                pet.getDescricaoAlergia(),
+                racaDto // DTO da raça aninhado
+        );
+    }
+
+    private RacaDto mapRacaToDto(Raca raca) {
+        if (raca == null) {
+            return null;
+        }
+
+        // Assumindo que a entidade Raca tem relação com Especie (raca.getEspecie().getNome())
+        return new RacaDto(
+                raca.getId(),
+                raca.getNome()
+        );
+    }
+
 
 }

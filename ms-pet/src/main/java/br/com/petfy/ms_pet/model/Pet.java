@@ -29,10 +29,10 @@ public class Pet {
 
    // private UUID tutorID;
 
-    public Tutor getTutorId() {
-        return tutor;
-    }
-
+//    public Tutor getTutorId() {
+//        return tutor;
+//    }
+//
     public void setTutorId(Tutor tutorId) {
         this.tutor = tutorId;
     }

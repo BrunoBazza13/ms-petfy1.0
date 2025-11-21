@@ -122,6 +122,26 @@ public class UsuarioService {
         return usuarioSalvo;
     }
 
+//    public PerfilCompletoResponse montarPerfilCompleto(UUID usuarioId) {
+//
+//        // 1. Pega o Email do usuário (do próprio MS-Auth)
+//        Usuario usuario = userRepository.findById(usuarioId)
+//                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+//
+//        // 2. Pega os dados complementares da Clínica/Veterinário (via Feign Client)
+//        ClinicaClient.VeterinarioProfileResponse dadosClinica = clinicaClient.buscarPerfilVeterinario(usuarioId);
+//
+//        // 3. Consolida e formata a resposta
+//        String crmvCompleto = String.format("CRMV-%s %s", dadosClinica.uf(), dadosClinica.crmv());
+//
+//        return new PerfilCompletoResponse(
+//                dadosClinica.nomeVeterinario(),
+//                usuario.getLogin(), // O email
+//                crmvCompleto,
+//                dadosClinica.nomeClinica()
+//        );
+//    }
+
 
 }
 

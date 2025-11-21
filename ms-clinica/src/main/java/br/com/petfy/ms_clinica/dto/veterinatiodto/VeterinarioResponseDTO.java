@@ -11,4 +11,7 @@ public record VeterinarioResponseDTO(UUID id,
     public VeterinarioResponseDTO(Veterinario veterinario) {
         this(veterinario.getId(), veterinario.getNome(), veterinario.getCrmv());
     }
+
+
+
 }

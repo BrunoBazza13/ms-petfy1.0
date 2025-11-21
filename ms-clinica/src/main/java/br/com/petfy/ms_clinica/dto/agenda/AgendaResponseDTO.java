@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.UUID;
 
-public record AgendaResponseDTO(UUID id,
+public record  AgendaResponseDTO(UUID id,
                                 LocalDate data, // Campo separado para a data
                                 LocalTime horario,
                                 Status  status
