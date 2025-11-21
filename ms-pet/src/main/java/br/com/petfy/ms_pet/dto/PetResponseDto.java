@@ -1,5 +1,6 @@
 package br.com.petfy.ms_pet.dto;
 
+import br.com.petfy.ms_pet.model.Raca;
 import br.com.petfy.ms_pet.model.Tutor;
 
 import java.util.UUID;
@@ -30,4 +31,6 @@ public record PetResponseDto(UUID id,
         );
 
     }
+
+
 }

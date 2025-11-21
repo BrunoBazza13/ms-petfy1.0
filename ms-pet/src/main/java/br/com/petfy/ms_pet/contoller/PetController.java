@@ -49,6 +49,23 @@ public class PetController {
         return petService.bucarPetPorId(id);
     }
 
+
+    @GetMapping("/por-usuario")
+    public ResponseEntity<List<PetResponseDto>> buscarPetsPorUsuario(@RequestHeader("X-User-ID") String usuarioIdStr) {
+
+        UUID usuarioId = UUID.fromString(usuarioIdStr);
+
+        System.out.print(usuarioId);
+
+        List<PetResponseDto> pets = petService.buscarPetsPorUsuarioId(usuarioId);
+
+        if (pets.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(pets);
+    }
+
+
     @GetMapping("/by-ids")
     public List<PetResponseDto> obterTodos() {
         return petService.listarTodosPets();

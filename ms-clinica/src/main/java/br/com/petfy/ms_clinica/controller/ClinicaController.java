@@ -5,6 +5,7 @@ import br.com.petfy.ms_clinica.dto.agenda.AgendaRequestDTO;
 import br.com.petfy.ms_clinica.dto.agenda.AgendaResponseDTO;
 import br.com.petfy.ms_clinica.dto.cadastrocompleto.ClinicaProfileRequest;
 import br.com.petfy.ms_clinica.dto.clinica.*;
+import br.com.petfy.ms_clinica.dto.perfilveterinario.PerfilCompletoResponse;
 import br.com.petfy.ms_clinica.dto.veterinatiodto.VeterinarioCadastroRequest;
 import br.com.petfy.ms_clinica.repository.VeterinarioRepository;
 import br.com.petfy.ms_clinica.service.AgendaService;
@@ -57,6 +58,16 @@ public class ClinicaController {
         cadastroCompleto.criarClinicaCompleta(dados);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
+
+//    @GetMapping
+//    public ResponseEntity<PerfilCompletoResponse> buscarPerfil(
+//            // Assume-se que você tem algum mecanismo de segurança para pegar o ID do usuário logado
+//            // Aqui usamos um header fictício para exemplificar a necessidade do ID.
+//            @RequestHeader("X-User-ID") UUID usuarioId) {
+//
+//        PerfilCompletoResponse perfil = perfilService.montarPerfilCompleto(usuarioId);
+//        return ResponseEntity.ok(perfil);
+//    }
 
 
 
