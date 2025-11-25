@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Quicksand", sans-serif;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 21px;
+    padding: 0.5vh 1vh;
+}
+
+.meu-perfil {
+    color: white;
+}
+
+#user-login-icon {
+    margin-right: 1.7vh;
+}
+
+#user-login-icon:hover {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    background-color: white;
+}
+
+#inicio-cabecalho {
+    font-weight: bold;
+}
+
+.menu-navegacao,
+li {
+    display: inline;
+    margin-left: 24px;
+    cursor: pointer;
+    list-style: none;
+}
+
+li:hover {
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.cadastro-inicio {
+    background-color: #418747;
+    color: white;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+.login-inicio {
+    border-radius: 15px;
+    margin-right: 5px;
+}
+
+
+.carousel-inner {
+    margin-top: 13px;
+}
+
+.icon-inicio {
+    margin-bottom: 5px;
+}
+
+/* OPÇÕES */
+
+.options {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    padding: 30px 0;
+}
+
+.option-card {
+    text-align: center;
+    color: #f27405;
+}
+
+.option-card .icon {
+    background: #f27405;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.option-card .icon:hover {
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.option-card:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+.option-card .icon img {
+    width: 40px;
+}
+
+.option-card p {
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.opcoes-inicio {
+    display: block;
+    margin-top: 40px;
+    font-size: 3.5vh;
+    text-align: center;
+}
+
+/* RODAPÉ */
+
+.footer-rodape {
+    display: flex;
+    background-color: #f27405;
+    padding: 30px;
+}
+
+.duvidas {
+    color: white;
+    font-weight: bold;
+}
+
+.direitos {
+    color: white;
+}
+
+.option-card {
+    cursor: pointer; 
+  }

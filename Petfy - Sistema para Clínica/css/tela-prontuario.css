@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    font-family: "Quicksand", sans-serif; 
+}
+
+/* CABEÇALHO */
+
+.cabecalho{ 
+    display:flex;
+    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 21px;
+    padding: 0.5vh 1vh;
+}
+
+.meu-perfil{
+    color: white;
+}
+
+#user-login-icon{
+    margin-right: 1.7vh;
+}
+
+#user-login-icon:hover{
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    background-color: white;
+}
+
+#inicio-cabecalho{
+    font-weight: bold;
+}
+
+.menu-navegacao, li{
+    display: inline;
+    margin-left: 24px;
+    cursor:pointer;
+    list-style: none;
+}
+
+li:hover{
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.cadastro-inicio {
+    background-color: #418747;
+    color: white;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+.login-inicio{
+    border-radius: 15px;
+    margin-right: 5px;
+}
+
+/* Container principal em 3 colunas */
+.container-prontuario {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* esquerda | meio | direita */
+  gap: 30px;
+  padding: 40px 60px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Título ocupa as 3 colunas */
+.titulo {
+  grid-column: span 3;
+  text-align: center;
+  color: #f27405;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+/* Cada coluna é uma pilha */
+.coluna-esquerda, .coluna-meio, .coluna-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Caixas */
+section {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Inputs */
+label {
+  font-weight: bold;
+  color: #444;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #fafafa;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Botão salvar ocupa a linha inteira */
+.acoes-form {
+  grid-column: span 3;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.btn-salvar {
+  background: #f27405;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-salvar:hover {
+  background: #d86100;
+  transform: scale(1.03);
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+  .container-prontuario {
+    grid-template-columns: 1fr; /* vira coluna única */
+  }
+}

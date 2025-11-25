@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Quicksand", sans-serif;
+}
+
+body {
+  background-color: #f27405; /* fundo laranja */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.cabecalho { 
+  display: flex;
+  margin-bottom: 20px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 21px;
+  padding: 0.5vh 1vh;
+  background-color: white;
+}
+
+/* Login Container */
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.473);
+  padding: 40px;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+/* Campos */
+.login-field {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.login-label {
+  display: block;
+  font-size: 17px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.login-input-container {
+  position: relative;
+}
+
+.login-input {
+  width: 100%;
+  padding: 10px 35px 10px 40px; /* espaço para o ícone */
+  border: none;
+  border-radius: 20px;
+  background: #f2f7f7;
+}
+
+.login-input-container svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+/* Links */
+.login-links {
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.login-links a {
+  color: #fff;
+  text-decoration: none;
+
+}
+
+.login-links a:hover {
+  font-weight: bold;
+}
+
+/* Botão */
+.login-button {
+  background: #fff;
+  color: #000;
+  font-weight: bold;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-button:hover {
+  background: #79ad48;
+  color: white;
+}
+
+/* Cadastro link */
+.register-link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.register-link a:hover{
+    color: #f27405;
+}

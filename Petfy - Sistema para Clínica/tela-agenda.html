@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petfy - Agenda</title>
+    <link rel="icon" href="./img/icon.png" type="image/Vector">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/tela-agenda.css">
+</head>
+
+<body>
+    <!--CABEÇALHO-->
+    <header class="cabecalho">
+        <img src="./img/logo.png" alt="logo da empresa" width="200" height="80">
+        <nav>
+            <ul class="menu-navegacao">
+                <li><a id="menu-cabecalho" href="tela-inicio.html"><svg class="icon-inicio"
+                            xmlns="http://www.w3.org/2000/svg" height="24" width="24"
+                            viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                            <path fill="#f46512"
+                                d="M304 70.1C313.1 61.9 326.9 61.9 336 70.1L568 278.1C577.9 286.9 578.7 302.1 569.8 312C560.9 321.9 545.8 322.7 535.9 313.8L527.9 306.6L527.9 511.9C527.9 547.2 499.2 575.9 463.9 575.9L175.9 575.9C140.6 575.9 111.9 547.2 111.9 511.9L111.9 306.6L103.9 313.8C94 322.6 78.9 321.8 70 312C61.1 302.2 62 287 71.8 278.1L304 70.1zM320 120.2L160 263.7L160 512C160 520.8 167.2 528 176 528L224 528L224 424C224 384.2 256.2 352 296 352L344 352C383.8 352 416 384.2 416 424L416 528L464 528C472.8 528 480 520.8 480 512L480 263.7L320 120.3zM272 528L368 528L368 424C368 410.7 357.3 400 344 400L296 400C282.7 400 272 410.7 272 424L272 528z" />
+                        </svg> Início</a></li>
+                <li><a class="menu-cabecalho" href="tela-perfil-clinica.html"><svg class="icon-inicio"
+                            xmlns="http://www.w3.org/2000/svg" height="24" width="24"
+                            viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                            <path fill="#f46715"
+                                d="M208 64C172.7 64 144 92.7 144 128L144 176L96 176C60.7 176 32 204.7 32 240L32 512C32 547.3 60.7 576 96 576L544 576C579.3 576 608 547.3 608 512L608 240C608 204.7 579.3 176 544 176L496 176L496 128C496 92.7 467.3 64 432 64L208 64zM192 128C192 119.2 199.2 112 208 112L432 112C440.8 112 448 119.2 448 128L448 200C448 213.3 458.7 224 472 224L544 224C552.8 224 560 231.2 560 240L560 512C560 520.8 552.8 528 544 528L368 528L368 448C368 430.3 353.7 416 336 416L304 416C286.3 416 272 430.3 272 448L272 528L96 528C87.2 528 80 520.8 80 512L80 240C80 231.2 87.2 224 96 224L168 224C181.3 224 192 213.3 192 200L192 128zM144 288C135.2 288 128 295.2 128 304L128 336C128 344.8 135.2 352 144 352L176 352C184.8 352 192 344.8 192 336L192 304C192 295.2 184.8 288 176 288L144 288zM128 400L128 432C128 440.8 135.2 448 144 448L176 448C184.8 448 192 440.8 192 432L192 400C192 391.2 184.8 384 176 384L144 384C135.2 384 128 391.2 128 400zM448 400L448 432C448 440.8 455.2 448 464 448L496 448C504.8 448 512 440.8 512 432L512 400C512 391.2 504.8 384 496 384L464 384C455.2 384 448 391.2 448 400zM464 288C455.2 288 448 295.2 448 304L448 336C448 344.8 455.2 352 464 352L496 352C504.8 352 512 344.8 512 336L512 304C512 295.2 504.8 288 496 288L464 288zM296 168L296 200L264 200C255.2 200 248 207.2 248 216L248 232C248 240.8 255.2 248 264 248L296 248L296 280C296 288.8 303.2 296 312 296L328 296C336.8 296 344 288.8 344 280L344 248L376 248C384.8 248 392 240.8 392 232L392 216C392 207.2 384.8 200 376 200L344 200L344 168C344 159.2 336.8 152 328 152L312 152C303.2 152 296 159.2 296 168z" />
+                        </svg> Minha Clínica</a></li>
+                <li class="menu-cabecalho"><a class="login-inicio" href="tela-perfil-vet.html"><svg class="icon-inicio"
+                            xmlns="http://www.w3.org/2000/svg" height="24" width="24"
+                            viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                            <path fill="#f46715"
+                                d="M320 72C253.7 72 200 125.7 200 192C200 258.3 253.7 312 320 312C386.3 312 440 258.3 440 192C440 125.7 386.3 72 320 72zM380 384.8C374.6 384.3 369 384 363.4 384L276.5 384C270.9 384 265.4 384.3 259.9 384.8L259.9 452.3C276.4 459.9 287.9 476.6 287.9 495.9C287.9 522.4 266.4 543.9 239.9 543.9C213.4 543.9 191.9 522.4 191.9 495.9C191.9 476.5 203.4 459.8 219.9 452.3L219.9 393.9C157 417 112 477.6 112 548.6C112 563.7 124.3 576 139.4 576L500.5 576C515.6 576 527.9 563.7 527.9 548.6C527.9 477.6 482.9 417.1 419.9 394L419.9 431.4C443.2 439.6 459.9 461.9 459.9 488L459.9 520C459.9 531 450.9 540 439.9 540C428.9 540 419.9 531 419.9 520L419.9 488C419.9 477 410.9 468 399.9 468C388.9 468 379.9 477 379.9 488L379.9 520C379.9 531 370.9 540 359.9 540C348.9 540 339.9 531 339.9 520L339.9 488C339.9 461.9 356.6 439.7 379.9 431.4L379.9 384.8z" />
+                        </svg>Perfil</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="pacientes-container">
+        <h2 class="titulo-pacientes">
+            Agenda
+        </h2>
+
+        <div class="calendar">
+            <div class="calendar-header">
+                <button class="nav-btn" onclick="prevMonth()">&#8592;</button>
+                <h2 id="month-year"></h2>
+                <button class="nav-btn" onclick="nextMonth()">&#8594;</button>
+            </div>
+            <div class="weekdays">
+                <div>Dom</div>
+                <div>Seg</div>
+                <div>Ter</div>
+                <div>Qua</div>
+                <div>Qui</div>
+                <div>Sex</div>
+                <div>Sáb</div>
+            </div>
+            <div class="days" id="days"></div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA OS EVENTOS -->
+    <div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="eventModalLabel">Agendamentos do Dia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="eventList">
+                    <!-- Eventos serão carregados via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script>
+        const monthYear = document.getElementById("month-year");
+        const daysContainer = document.getElementById("days");
+        const eventList = document.getElementById("eventList");
+
+        let date = new Date();
+
+        const events = {
+            "2025-08-17": ["Consulta - Rex", "Vacina - Mia"],
+            "2025-08-20": ["Retorno - Thor"],
+            "2025-08-25": ["Checkup - Luna"]
+        };
+
+        function renderCalendar() {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const lastDate = new Date(year, month + 1, 0).getDate();
+
+            const months = [
+                "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+                "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+            ];
+
+            monthYear.textContent = `${months[month]} ${year}`;
+            daysContainer.innerHTML = "";
+
+            for (let i = 0; i < firstDay; i++) {
+                daysContainer.innerHTML += `<div></div>`;
+            }
+
+            for (let day = 1; day <= lastDate; day++) {
+                const currentDate = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                let eventHTML = "";
+
+                if (events[currentDate]) {
+                    eventHTML += `<span class="event">• ${events[currentDate].length} agendamento(s)</span>`;
+                }
+
+                const todayClass =
+                    day === new Date().getDate() &&
+                        month === new Date().getMonth() &&
+                        year === new Date().getFullYear()
+                        ? "today"
+                        : "";
+
+                daysContainer.innerHTML += `
+                    <div class="${todayClass}" onclick="openDayEvents('${currentDate}')">
+                        ${day}
+                        ${eventHTML}
+                    </div>`;
+            }
+        }
+
+        function prevMonth() {
+            date.setMonth(date.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            date.setMonth(date.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function openDayEvents(dateKey) {
+            eventList.innerHTML = "";
+
+            if (events[dateKey]) {
+                events[dateKey].forEach((event, i) => {
+                    eventList.innerHTML += `
+                        <button class="btn btn-outline-primary w-100 my-1">
+                            ${event}
+                        </button>
+                    `;
+                });
+            } else {
+                eventList.innerHTML = `<p class="text-center text-muted">Nenhum agendamento para este dia.</p>`;
+            }
+
+            const eventModal = new bootstrap.Modal(document.getElementById("eventModal"));
+            eventModal.show();
+        }
+
+        renderCalendar();
+    </script>
+</body>
+
+</html>

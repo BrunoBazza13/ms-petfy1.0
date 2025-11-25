@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    font-family: "Quicksand", sans-serif; 
+}
+
+/* CABEÇALHO */
+
+.cabecalho{ 
+    display:flex;
+    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 21px;
+    padding: 0.5vh 1vh;
+}
+
+.meu-perfil{
+    color: white;
+}
+
+#user-login-icon{
+    margin-right: 1.7vh;
+}
+
+#user-login-icon:hover{
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    background-color: white;
+}
+
+#inicio-cabecalho{
+    font-weight: bold;
+}
+
+.menu-navegacao, li{
+    display: inline;
+    margin-left: 24px;
+    cursor:pointer;
+    list-style: none;
+}
+
+li:hover{
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.pacientes-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: "Quicksand", sans-serif;
+}
+
+.titulo-pacientes {
+    text-align: center;
+    font-size: 4vh;
+    font-weight: bold;
+    color: #f58220;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pet-card {
+    display: flex;
+    align-items: center;
+    background-color: #f2f2f2;
+    border-radius: 25px;
+    padding: 18px;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.pet-card:hover{
+    cursor: pointer;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.pet-foto {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pet-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.pet-nome {
+    font-size: 3vh;
+    font-weight: bold;
+    color: #f58220;
+}
+
+.pet-detalhes {
+    font-size: 2.5vh;
+    color: #333;
+    line-height: 1.4;
+}
+
+.pet-foto img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;   
+    object-fit: cover;    
+}
+

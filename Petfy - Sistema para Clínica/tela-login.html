@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petfy - Login</title>
+  <link rel="icon" href="./img/icon.png" type="image/Vector">
+  <link rel="stylesheet" href="./css/tela-login.css">
+   <script src="./js/login.js" defer></script>
+</head>
+
+<body>
+  <!--CABEÇALHO-->
+  <header class="cabecalho">
+    <img src="./img/logo.png" alt="logo da empresa" width="200" height="80">
+  </header>
+
+  <main class="login-container">
+    <div class="login-box">
+      <h2 class="login-title">Login</h2>
+
+      <!-- FORM CORRETO -->
+      <form id="form-login">
+
+        <!-- Campo de E-mail -->
+        <div class="login-field">
+          <label class="login-label" for="email">E-mail:</label>
+          <div class="login-input-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+              <path fill="#f27405" d="M125.4 128C91.5 128 64 155.5 64 189.4C64 190.3 64 191.1 64.1 192..."/>
+            </svg>
+            <input type="email" id="email" class="login-input" placeholder="Digite seu e-mail">
+          </div>
+        </div>
+
+        <!-- Campo de Senha -->
+        <div class="login-field">
+          <label class="login-label" for="senha">Senha:</label>
+          <div class="login-input-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+              <path fill="#f27405" d="..."/>
+            </svg>
+            <input type="password" id="senha" class="login-input" placeholder="Digite sua senha">
+          </div>
+        </div>
+
+        <div class="login-links">
+          <a href="#">Esqueceu a Senha? Clique Aqui</a>
+        </div>
+
+        <!-- Botão submit -->
+        <button class="login-button" type="submit">Entrar</button>
+
+      </form>
+      <!-- FIM DO FORM -->
+
+      <p id="mensagem-status"></p>
+
+      <div class="register-link">
+        <a href="#">Não tem acesso? Cadastre-se</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+
+</html>

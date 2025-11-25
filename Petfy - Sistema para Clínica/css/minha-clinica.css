@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    font-family: "Quicksand", sans-serif; 
+}
+
+/* CABEÇALHO */
+
+.cabecalho{ 
+    display:flex;
+    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 21px;
+    padding: 0.5vh 1vh;
+}
+
+.meu-perfil{
+    color: white;
+}
+
+#user-login-icon{
+    margin-right: 1.7vh;
+}
+
+#user-login-icon:hover{
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    background-color: white;
+}
+
+#inicio-cabecalho{
+    font-weight: bold;
+}
+
+.menu-navegacao, li{
+    display: inline;
+    margin-left: 24px;
+    cursor:pointer;
+    list-style: none;
+}
+
+li:hover{
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.cadastro-inicio {
+    background-color: #418747;
+    color: white;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+.login-inicio{
+    border-radius: 15px;
+    margin-right: 5px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.container-clinica {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.titulo {
+  text-align: center;
+  font-size: 32px;
+  color: #f27405;
+  margin-bottom: 30px;
+}
+
+.clinica-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.info-clinica p {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.btn-editar {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border: none;
+  background-color: #f9c9a9;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-editar:hover {
+  background-color: #f9b48b;
+}
+
+.imagem-clinica img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+  margin-top: 8px;
+}
+
+.veterinarios {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.vet-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-vet {
+  background-color: #f27405;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.btn-vet:hover {
+  background-color: #d86100;
+}
+
+.btn-cadastrar {
+  background-color: #d9d9d9;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-cadastrar:hover {
+  background-color: #bfbfbf;
+}
+
+/* RODAPÉ */
+.footer-rodape {
+  display: flex;
+  background-color: #f27405;
+  padding: 30px;
+  margin-top: 50px;
+}
+
+.duvidas {
+  color: white;
+  font-weight: bold;
+}
+
+.direitos {
+  color: white;
+}
+
+/* POPUP CADASTRO */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.popup-content h2 {
+  color: #f27405;
+  margin-bottom: 20px;
+}
+
+.popup-content label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.popup-content input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.btn-submit {
+  background-color: #f27405;
+  border: none;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #d86100;
+}
+
+.close-btn {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
