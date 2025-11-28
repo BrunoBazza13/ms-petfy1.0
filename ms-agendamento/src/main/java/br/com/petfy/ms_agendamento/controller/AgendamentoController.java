@@ -1,9 +1,6 @@
 package br.com.petfy.ms_agendamento.controller;
 
-import br.com.petfy.ms_agendamento.dto.AgendamentoDetalhadoDto;
-import br.com.petfy.ms_agendamento.dto.AgendamentoIdResponseDto;
-import br.com.petfy.ms_agendamento.dto.AgendamentoResponseDto;
-import br.com.petfy.ms_agendamento.dto.AgendamentoResquestDto;
+import br.com.petfy.ms_agendamento.dto.*;
 import br.com.petfy.ms_agendamento.service.AgendamentoService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,5 +59,12 @@ public class AgendamentoController {
         agendamentoService.finalizarAgendamento(id);
         return ResponseEntity.ok().build();
     }
+
+    @GetMapping("/veterinario/{veterinarioId}")
+    public ResponseEntity<List<AgendamentoVetDto>> listarPorVeterinario(@PathVariable UUID veterinarioId) {
+        var lista = agendamentoService.listarAgendamentosPorVeterinario(veterinarioId);
+        return ResponseEntity.ok(lista);
+    }
+
 
 }

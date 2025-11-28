@@ -50,6 +50,8 @@ public class ProntuarioService {
             throw new RuntimeException("Agendamento com ID " + dto.agendamentoId() + " não encontrado ou serviço indisponível.");
         }
 
+        System.out.print(agendamento.veterinarioId());
+
         Prontuario novoProntuario = new Prontuario();
 
         novoProntuario.setAgendamentoId(agendamento.id());
@@ -183,7 +185,42 @@ public class ProntuarioService {
             );
         }).collect(Collectors.toList());
     }
-        
+
+    @Transactional
+    public List<ProcedimentoCatalogoDto> buscarCatalogoPorTipoEEspecie(String tipo) {
+
+        List<ProcedimentoCatalogoDto> catalogoFinal = new ArrayList<>();
+
+        String tipoUpper = tipo.toUpperCase();
+
+        if ("VACINA".equals(tipoUpper)) {
+            List<Vacinas> vacinas = vacinasRespository.findAll();
+
+            List<ProcedimentoCatalogoDto> vacinasDto = vacinas.stream()
+                    .map(v -> new ProcedimentoCatalogoDto(v.getId(), v.getNome()))
+                    .collect(Collectors.toList());
+
+            catalogoFinal.addAll(vacinasDto);
+        }
+
+        if ("EXAME".equals(tipoUpper)) {
+            List<Exames> exames = examesRespository.findAll();
+
+            List<ProcedimentoCatalogoDto> examesDto = exames.stream()
+                    .map(te -> new ProcedimentoCatalogoDto(te.getId(), te.getNome()))
+                    .collect(Collectors.toList());
+
+            catalogoFinal.addAll(examesDto);
+        }
+
+        if (!"VACINA".equals(tipoUpper) && !"EXAME".equals(tipoUpper)) {
+            throw new IllegalArgumentException("Tipo de procedimento inválido. Use 'VACINA' ou 'EXAME'.");
+        }
+
+        return catalogoFinal;
+    }
+
+
 }
 
 

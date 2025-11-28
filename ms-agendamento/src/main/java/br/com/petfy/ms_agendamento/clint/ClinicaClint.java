@@ -19,9 +19,18 @@ public interface ClinicaClint {
     @PutMapping("/agendas/{id}/agendar")
     ResponseEntity<Void> agendarHorario(@PathVariable UUID id);
 
-    @GetMapping("/clinica/agenda/by-ids")
+    @GetMapping("/agendas/agenda/by-ids")
     List<AgendaDetalhadaDTO> findAgendasByIds(@RequestParam List<UUID> ids);
 
+
+    @GetMapping("/veterinarios/perfil/{usuarioId}")
+    ResponseEntity<VeterinarioPerfilDTO> buscarPerfilVeterinarioPorUsuarioId(@PathVariable UUID usuarioId);
+
+    // DTO Espelho que o ms-clinica deve retornar
+    record VeterinarioPerfilDTO(
+            UUID id,
+            String nome
+    ) {}
 
     // Este é o DTO principal, agora "plano"
     @JsonIgnoreProperties(ignoreUnknown = true)
