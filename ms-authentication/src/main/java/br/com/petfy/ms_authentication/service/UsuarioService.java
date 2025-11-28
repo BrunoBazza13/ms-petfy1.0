@@ -53,13 +53,27 @@ public class UsuarioService {
     @Autowired
     private EmailService emailService;
 
-    @Transactional
+    @Transactional // Garante o rollback se der erro
     public Usuario cadastrarTutor(TutorCadastroRequest dados, boolean comErro) throws Exception {
 
-       return  criarUsuario(dados.login(), dados.password(), dados.role());
+        // 1. Primeiro criamos o Usuário de Autenticação (Localmente)
+        // Fazemos isso antes para gerar o UUID (id) que vamos enviar para o perfil
+        Usuario usuarioSalvo = criarUsuario(dados.login(), dados.password(), dados.role());
 
+        var requestPerfil = new TutorClint.TutorRequest(
+                dados.nome(),
+                usuarioSalvo.getId());
+
+        try {
+            tutorClint.criarPerfilTutor(requestPerfil);
+
+        } catch (Exception e) {
+
+            throw new RuntimeException("Falha ao criar perfil do Tutor no ms-pet. O cadastro foi cancelado. Causa: " + e.getMessage());
         }
 
+        return usuarioSalvo;
+    }
     @Transactional
     public Usuario cadastrarDonoDeClinicaCompleto(CadastroCompletoRequest dados) throws MessagingException {
         // 1. Validação (Valida o CRMV do Dono)

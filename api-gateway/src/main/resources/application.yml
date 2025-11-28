@@ -78,6 +78,13 @@ spring:
               predicates:
                 - Path=/especies/**
 
+            - id: ms-guias-route
+              uri: lb://MS-PROCIMENTO
+              predicates:
+                - Path=/guias/**
+              filters:
+               - name: Authentication
+
 
             - id: ms-pet-route
               uri: lb://MS-PET

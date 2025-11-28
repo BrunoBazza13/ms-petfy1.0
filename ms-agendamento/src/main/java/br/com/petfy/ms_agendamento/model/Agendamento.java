@@ -17,6 +17,9 @@ public class Agendamento {
     private UUID petId;
     private UUID agendaId;
     private UUID tutorId;
+
+    @Enumerated(EnumType.STRING)
+    private TipoAgendamento tipoAgendamento;
     @Enumerated(EnumType.STRING)
     private StatusAgendamento status;
 
@@ -84,5 +87,11 @@ public class Agendamento {
         this.id = id;
     }
 
+    public TipoAgendamento getTipoAgendamento() {
+        return tipoAgendamento;
+    }
 
+    public void setTipoAgendamento(TipoAgendamento tipoAgendamento) {
+        this.tipoAgendamento = tipoAgendamento;
+    }
 }

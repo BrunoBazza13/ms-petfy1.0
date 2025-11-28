@@ -3,17 +3,17 @@ package br.com.petfy.ms_agendamento.service;
 import br.com.petfy.ms_agendamento.clint.ClinicaClint;
 import br.com.petfy.ms_agendamento.clint.PetClint;
 import br.com.petfy.ms_agendamento.clint.ProcedimentoClient;
-import br.com.petfy.ms_agendamento.dto.AgendamentoDetalhadoDto;
-import br.com.petfy.ms_agendamento.dto.AgendamentoIdResponseDto;
-import br.com.petfy.ms_agendamento.dto.AgendamentoResponseDto;
-import br.com.petfy.ms_agendamento.dto.AgendamentoResquestDto;
+import br.com.petfy.ms_agendamento.dto.*;
 import br.com.petfy.ms_agendamento.model.Agendamento;
 import br.com.petfy.ms_agendamento.model.StatusAgendamento;
+import br.com.petfy.ms_agendamento.model.TipoAgendamento;
 import br.com.petfy.ms_agendamento.repository.AgendamentoRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -34,12 +34,10 @@ public class AgendamentoService {
     public AgendamentoResponseDto criarAgendamento(AgendamentoResquestDto agendamentoResquestDto, UUID tutorId) {
 
         try {
-
             clinicaClient.agendarHorario(agendamentoResquestDto.agendaId());
         } catch (Exception e) {
             throw new RuntimeException("Não foi possível agendar o horário. Causa: " + e.getMessage());
         }
-
 
         Agendamento novoAgendamento = new Agendamento();
         novoAgendamento.setAgendaId(agendamentoResquestDto.agendaId());
@@ -50,18 +48,36 @@ public class AgendamentoService {
         novoAgendamento.setTutorId(tutorId);
         novoAgendamento.setStatus(StatusAgendamento.CONFIRMADO);
 
+        if (agendamentoResquestDto.guiaIds() != null && !agendamentoResquestDto.guiaIds().isEmpty()) {
+
+            UUID primeiroGuiaId = agendamentoResquestDto.guiaIds().get(0);
+
+            try {
+                ResponseEntity<String> response = procedimentoClient.getTipoGuia(primeiroGuiaId);
+                String tipoGuiaStr = response.getBody();
+
+                if (tipoGuiaStr != null) {
+                    novoAgendamento.setTipoAgendamento(TipoAgendamento.valueOf(tipoGuiaStr.toUpperCase()));
+                } else {
+                    throw new IllegalArgumentException("Tipo de guia não retornado pelo ms-procedimentos.");
+                }
+
+            } catch (Exception e) {
+                throw new RuntimeException("Falha ao consultar o tipo de guia no ms-procedimentos. Causa: " + e.getMessage());
+            }
+        } else {
+            novoAgendamento.setTipoAgendamento(TipoAgendamento.CONSULTA);
+        }
+
         Agendamento agendamentoSalvo = agendamentoRepository.save(novoAgendamento);
 
         if (agendamentoResquestDto.guiaIds() != null && !agendamentoResquestDto.guiaIds().isEmpty()) {
             try {
-                // Chama o ms-procedimentos para "dar baixa" nas guias
                 procedimentoClient.marcarGuiasComoAgendadas(agendamentoResquestDto.guiaIds());
             } catch (Exception e) {
-                // Se esta chamada falhar, a transação inteira será desfeita
                 throw new RuntimeException("Não foi possível atualizar o status das guias: " + e.getMessage());
             }
         }
-
 
         return new AgendamentoResponseDto(agendamentoSalvo);
     }
@@ -79,29 +95,22 @@ public class AgendamentoService {
                 .distinct()
                 .toList();
 
-// 3. Faz uma única chamada em lote para o ms-pet para buscar todos os pets de uma vez.
-// Isso é muito mais eficiente do que fazer uma chamada para cada agendamento.
         List<PetClint.PetDTO> petsEncontrados = petClient.findPetsByIds(petIds);
 
-// 4. Converte a lista de pets em um Mapa para facilitar a busca (Map<IdDoPet, ObjetoPet>).
-// Isso nos permite encontrar os detalhes de um pet instantaneamente pelo seu ID.
         Map<UUID, PetClint.PetDTO> petsMap = petsEncontrados.stream()
                 .collect(Collectors.toMap(PetClint.PetDTO::id, pet -> pet));
 
         List<UUID> agendaIds = agendamentos.stream().map(Agendamento::getAgendaId).distinct().toList();
 
-        // A chamada ao Feign agora retorna uma lista do nosso DTO "plano"
         Map<UUID, ClinicaClint.AgendaDetalhadaDTO> agendasMap = clinicaClient.findAgendasByIds(agendaIds).stream()
                 .collect(Collectors.toMap(ClinicaClint.AgendaDetalhadaDTO::id, agenda -> agenda));
 
-        // --- LÓGICA DE MONTAGEM CORRIGIDA ---
         return agendamentos.stream().map(agendamento -> {
             PetClint.PetDTO pet = petsMap.get(agendamento.getPetId());
             ClinicaClint.AgendaDetalhadaDTO agendaDetalhada = agendasMap.get(agendamento.getAgendaId());
 
-            // Tratamento para o caso de algum detalhe não ser encontrado
             if (agendaDetalhada == null) {
-                return new AgendamentoDetalhadoDto(agendamento.getId(), agendamento.getStatus(), null,
+                return new AgendamentoDetalhadoDto(agendamento.getId(), agendamento.getStatus(), null, agendamento.getTipoAgendamento(),
                         pet != null ? pet.nome() : "Pet Removido", "Detalhes Indisponíveis", "Clínica Indisponível");
             }
 
@@ -109,14 +118,73 @@ public class AgendamentoService {
                     agendamento.getId(),
                     agendamento.getStatus(),
                     agendaDetalhada.dataHoraInicio(),
+                    agendamento.getTipoAgendamento(),
                     pet != null ? pet.nome() : "Pet Removido",
-                    // Acede diretamente ao veterinário
                     agendaDetalhada.veterinario() != null ? agendaDetalhada.veterinario().nome() : "Veterinário Indisponível",
-                    // Acede diretamente à clínica (NÃO está mais dentro do veterinário)
+
                     agendaDetalhada.clinica() != null ? agendaDetalhada.clinica().nome() : "Clínica Indisponível"
             );
         }).collect(Collectors.toList());
     }
+
+
+
+    public List<AgendamentoVetDto> listarAgendamentosPorVeterinario(UUID veterinarioId) {
+
+
+        // 1. Busca os agendamentos desse vet no banco local
+        List<Agendamento> agendamentos = agendamentoRepository.findByVeterinarioId(veterinarioId);
+
+        if (agendamentos.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        // 2. Coleta os IDs para buscar informações externas (Pet e Agenda)
+        List<UUID> petIds = agendamentos.stream()
+                .map(Agendamento::getPetId)
+                .distinct()
+                .toList();
+
+        List<UUID> agendaIds = agendamentos.stream()
+                .map(Agendamento::getAgendaId)
+                .distinct()
+                .toList();
+
+        // 3. Busca os dados nos outros microsserviços e cria Mapas para acesso rápido
+        // Mapa de Pets (ID -> Objeto Pet)
+        Map<UUID, PetClint.PetDTO> petsMap = petClient.findPetsByIds(petIds).stream()
+                .collect(Collectors.toMap(PetClint.PetDTO::id, pet -> pet));
+
+        // Mapa de Agendas (ID -> Objeto Agenda)
+        Map<UUID, ClinicaClint.AgendaDetalhadaDTO> agendasMap = clinicaClient.findAgendasByIds(agendaIds).stream()
+                .collect(Collectors.toMap(ClinicaClint.AgendaDetalhadaDTO::id, agenda -> agenda));
+
+        // 4. Monta a lista de retorno
+        return agendamentos.stream().map(agendamento -> {
+
+            // Pega os dados dos mapas
+            PetClint.PetDTO pet = petsMap.get(agendamento.getPetId());
+            ClinicaClint.AgendaDetalhadaDTO agenda = agendasMap.get(agendamento.getAgendaId());
+
+            // Validações simples para não quebrar se o pet/agenda tiver sido deletado
+            String nomePet = (pet != null) ? pet.nome() : "Pet não encontrado";
+            LocalDateTime dataHora = (agenda != null) ? agenda.dataHoraInicio() : null;
+
+            // Usa o seu DTO. No campo do tutor, passamos null ou uma String fixa por enquanto.
+            return new AgendamentoVetDto(
+                    agendamento.getId(),
+                    nomePet,
+                    "Tutor (Não carregado)", // <--- Placeholder temporário
+                    // agenda.clinica().nome(), // (Se quiser descomentar depois)
+                    dataHora,
+                    agendamento.getStatus(),
+                    agendamento.getTipoAgendamento()
+            );
+        }).collect(Collectors.toList());
+    }
+
+
+
 
     public AgendamentoIdResponseDto buscaAgendamentoPorID(UUID id){
 

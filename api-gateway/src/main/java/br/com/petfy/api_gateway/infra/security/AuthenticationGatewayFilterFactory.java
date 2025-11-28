@@ -13,7 +13,8 @@ import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
-import java.util.Map;
+import  java.util.Map;
+import static java.util.Map.entry;
 import java.util.function.Predicate;
 
 @Component
@@ -69,20 +70,19 @@ public class AuthenticationGatewayFilterFactory extends AbstractGatewayFilterFac
                 System.out.println("ROLE DO TOKEN: " + role);
 
                 // 6️⃣ Define quais roles podem acessar cada rota
-                Map<String, List<String>> routeRoles = Map.of(
-                        "/prontuario", List.of("ADMIN", "VETERINARIO"),
-                        "/prontuario/pet",List.of("TUTOR"),
-                        "/clinica", List.of("ADMIN"),
-                        "/agendas/disponibilidade", List.of("TUTOR"),
-                        "/agendas/horarios", List.of("ADMIN"),
-                        "/racas/por-especie/{especieId}", List.of("TUTOR"),
-                        "/especies", List.of("TUTOR"),
-                        "/geocoding", List.of("TUTOR"),
-                        "/agendamentos", List.of("TUTOR"),
-                        "/pets", List.of("TUTOR")
-
+                Map<String, List<String>> routeRoles = Map.ofEntries(
+                        entry("/prontuario", List.of("ADMIN", "VETERINARIO")),
+                        entry("/prontuario/pet", List.of("TUTOR")),
+                        entry("/clinica", List.of("ADMIN")),
+                        entry("/agendas/disponibilidade", List.of("TUTOR")),
+                        entry("/agendas/horarios", List.of("ADMIN")),
+                        entry("/racas/por-especie/{especieId}", List.of("TUTOR")),
+                        entry("/especies", List.of("TUTOR")),
+                        entry("/geocoding", List.of("TUTOR")),
+                        entry("/agendamentos", List.of("TUTOR", "ADMIN")),
+                        entry("/pets", List.of("TUTOR")),
+                        entry("/guias/pet", List.of("TUTOR")) // Agora funciona com 11 ou mais!
                 );
-
                 String path = request.getURI().getPath();
 
                 // 7️⃣ Verifica dinamicamente a role

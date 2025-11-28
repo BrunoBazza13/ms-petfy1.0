@@ -1,5 +1,6 @@
 package br.com.petfy.ms_procimento.controller;
 
+import br.com.petfy.ms_procimento.dto.ProcedimentoCatalogoDto;
 import br.com.petfy.ms_procimento.dto.ProntuarioRequestDto;
 import br.com.petfy.ms_procimento.dto.ProntuarioResponseDto;
 import br.com.petfy.ms_procimento.service.ProntuarioService;
@@ -38,6 +39,19 @@ public class ProntuarioController {
         return ResponseEntity.ok(prontuarios);
     }
 
+
+    @GetMapping("/catalogo")
+    public ResponseEntity<List<ProcedimentoCatalogoDto>> buscarCatalogo(
+//            @PathVariable UUID especieId,
+            @RequestParam String tipo // Deve ser 'VACINA' ou 'EXAME'
+    ) {
+        List<ProcedimentoCatalogoDto> catalogo = prontuarioService.buscarCatalogoPorTipoEEspecie(tipo);
+
+        if (catalogo.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(catalogo);
+    }
 
 
 }
