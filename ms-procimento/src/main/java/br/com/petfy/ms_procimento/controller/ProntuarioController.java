@@ -21,7 +21,7 @@ public class ProntuarioController {
     @Autowired
     private ProntuarioService prontuarioService;
 
-    @PostMapping
+    @PostMapping("veterinario")
     public ResponseEntity<ProntuarioResponseDto> gerarProntuario(@RequestBody @Valid ProntuarioRequestDto prontuarioRequestDto,
                                                                  @RequestHeader("X-User-ID") String veterinarioIdStr){
 
@@ -51,6 +51,17 @@ public class ProntuarioController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(catalogo);
+    }
+
+    @GetMapping("/agendamento/{agendamentoId}/guia-id")
+    public ResponseEntity<UUID> getGuiaIdByAgendamentoId(@PathVariable UUID agendamentoId) {
+        UUID guiaId = prontuarioService.getGuiaIdByAgendamentoId(agendamentoId);
+
+        if (guiaId == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(guiaId);
     }
 
 

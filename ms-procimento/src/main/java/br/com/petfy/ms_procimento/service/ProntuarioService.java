@@ -221,6 +221,27 @@ public class ProntuarioService {
     }
 
 
+    /**
+     * Busca o ID da primeira guia associada a um agendamento.
+     * @param agendamentoId ID do agendamento
+     * @return ID da guia ou null se não encontrar
+     */
+    public UUID getGuiaIdByAgendamentoId(UUID agendamentoId) {
+        Optional<Prontuario> prontuarioOptional = prontuarioRepository.findByAgendamentoId(agendamentoId);
+
+        if (prontuarioOptional.isPresent()) {
+            Prontuario prontuario = prontuarioOptional.get();
+            // Assumindo que o prontuário só terá uma guia concluída (a que gerou o prontuário)
+            // ou que a primeira guia gerada é a que interessa.
+            // Se houver múltiplas guias, esta lógica pode precisar de refinamento.
+            if (!prontuario.getGuiasGeradas().isEmpty()) {
+                return prontuario.getGuiasGeradas().get(0).getId();
+            }
+        }
+        return null;
+    }
+
+
 }
 
 

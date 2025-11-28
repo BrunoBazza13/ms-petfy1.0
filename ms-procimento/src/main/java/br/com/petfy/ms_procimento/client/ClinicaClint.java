@@ -22,7 +22,7 @@ public interface ClinicaClint {
     @GetMapping("/veterinario/by-ids")
     List<VeterinarioResponseDto> findVeterinariosByIds(@RequestParam List<UUID> ids);
 
-    @GetMapping("/veterinario/{id}")
+    @GetMapping("/veterinario/prontuario/{id}")
     VeterinarioResponseDto buscarVeterinarioPorId(@PathVariable UUID id);
 
 

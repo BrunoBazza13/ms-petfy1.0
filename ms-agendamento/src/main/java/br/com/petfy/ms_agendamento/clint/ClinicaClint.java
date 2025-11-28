@@ -23,8 +23,8 @@ public interface ClinicaClint {
     List<AgendaDetalhadaDTO> findAgendasByIds(@RequestParam List<UUID> ids);
 
 
-    @GetMapping("/veterinarios/perfil/{usuarioId}")
-    ResponseEntity<VeterinarioPerfilDTO> buscarPerfilVeterinarioPorUsuarioId(@PathVariable UUID usuarioId);
+    @GetMapping("/veterinario/{id}")
+    ResponseEntity<VeterinarioPerfilDTO> buscarPerfilVeterinarioPorUsuarioId(@PathVariable("id") UUID usuarioId);
 
     // DTO Espelho que o ms-clinica deve retornar
     record VeterinarioPerfilDTO(

@@ -45,7 +45,7 @@ public class AgendamentoService {
         novoAgendamento.setVeterinarioId(agendamentoResquestDto.veterinarioId());
         novoAgendamento.setClinicaId(agendamentoResquestDto.clinicaId());
         novoAgendamento.setMotivo(agendamentoResquestDto.motivo());
-        novoAgendamento.setTutorId(tutorId);
+        novoAgendamento.setTutorId(tutorId); // mudar para pergar o id do tutor e nao usuario
         novoAgendamento.setStatus(StatusAgendamento.CONFIRMADO);
 
         if (agendamentoResquestDto.guiaIds() != null && !agendamentoResquestDto.guiaIds().isEmpty()) {
@@ -131,9 +131,24 @@ public class AgendamentoService {
 
     public List<AgendamentoVetDto> listarAgendamentosPorVeterinario(UUID veterinarioId) {
 
+        UUID idDoVeterinario;
+
+        try {
+          ClinicaClint.VeterinarioPerfilDTO veterinarioPerfilDTO = clinicaClient.buscarPerfilVeterinarioPorUsuarioId(veterinarioId).getBody();
+
+            if (veterinarioPerfilDTO == null) {
+                throw new RuntimeException("O serviço retornou vazio.");
+            }
+
+            // 2. Extrai o ID do Veterinário de dentro do DTO
+            idDoVeterinario = veterinarioPerfilDTO.id();
+        } catch (Exception e) {
+            throw new RuntimeException("Não foi possível encontrar o id: " + e.getMessage());
+        }
+
 
         // 1. Busca os agendamentos desse vet no banco local
-        List<Agendamento> agendamentos = agendamentoRepository.findByVeterinarioId(veterinarioId);
+        List<Agendamento> agendamentos = agendamentoRepository.findByVeterinarioId(idDoVeterinario);
 
         if (agendamentos.isEmpty()) {
             return Collections.emptyList();
@@ -168,21 +183,37 @@ public class AgendamentoService {
 
             // Validações simples para não quebrar se o pet/agenda tiver sido deletado
             String nomePet = (pet != null) ? pet.nome() : "Pet não encontrado";
+            UUID idPet = (pet != null) ? pet.id() : null;
             LocalDateTime dataHora = (agenda != null) ? agenda.dataHoraInicio() : null;
+
+            UUID guiaId = null;
+            if (agendamento.getStatus() == StatusAgendamento.FINALIZADO) {
+                try {
+                    ResponseEntity<UUID> response = procedimentoClient.getGuiaIdByAgendamentoId(agendamento.getId());
+                    if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                        guiaId = response.getBody();
+                    }
+                } catch (Exception e) {
+                    // Logar o erro, mas não quebrar a listagem
+                    System.err.println("Erro ao buscar ID da Guia para agendamento " + agendamento.getId() + ": " + e.getMessage());
+                }
+            }
+
 
             // Usa o seu DTO. No campo do tutor, passamos null ou uma String fixa por enquanto.
             return new AgendamentoVetDto(
                     agendamento.getId(),
+                    idPet,
                     nomePet,
                     "Tutor (Não carregado)", // <--- Placeholder temporário
                     // agenda.clinica().nome(), // (Se quiser descomentar depois)
                     dataHora,
                     agendamento.getStatus(),
-                    agendamento.getTipoAgendamento()
+                    agendamento.getTipoAgendamento(),
+                    guiaId
             );
         }).collect(Collectors.toList());
     }
-
 
 
 

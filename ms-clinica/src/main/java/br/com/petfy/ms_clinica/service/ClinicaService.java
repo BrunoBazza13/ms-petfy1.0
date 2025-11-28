@@ -31,6 +31,7 @@ import org.apache.http.impl.client.HttpClients;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -202,6 +203,23 @@ public class ClinicaService {
                 .toList();
     }
 
+    public List<ClinicaVerificadaDTO> buscarClinicaDoVeterinarioLogado(UUID usuarioId) {
+
+        Veterinario veterinario = veterinarioRepository.findByUsuarioId(usuarioId)
+                .orElseThrow(() -> new RuntimeException("Veterinário não encontrado para este usuário."));
+
+        // 2. Pega a Clínica vinculada a ele
+        Set<Clinica> clinicas = veterinario.getClinicas();
+
+        if (clinicas.isEmpty()) {
+            throw new RuntimeException("Este veterinário não está vinculado a nenhuma clínica.");
+        }
+
+        // Transforma a lista de Entidades em lista de DTOs
+        return clinicas.stream()
+                .map(clinica -> new ClinicaVerificadaDTO(clinica, "Situação Cadastral: Ativa"))
+                .collect(Collectors.toList());
+    }
 
 
 }

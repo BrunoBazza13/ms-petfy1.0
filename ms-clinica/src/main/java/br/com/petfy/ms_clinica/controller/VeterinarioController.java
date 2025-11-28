@@ -20,7 +20,11 @@ public class VeterinarioController {
     @GetMapping("/{id}")
     public VeterinarioResponseDTO buscaVeterinarioPorId(@PathVariable("id") UUID id){
         return veterinarioService.buscarVeterinarioPorId(id);
+    }
 
+    @GetMapping("prontuario/{id}") //gerar prontuario
+    public VeterinarioResponseDTO buscaVeterinarioPorIdProntuario(@PathVariable("id") UUID id){
+        return veterinarioService.buscarVeterinarioPorIdProntuario(id);
     }
 
     @GetMapping("/by-ids")

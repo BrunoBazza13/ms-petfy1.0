@@ -59,6 +59,18 @@ public class ClinicaController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @GetMapping("/minha-clinica")
+    public ResponseEntity<List<ClinicaVerificadaDTO>> buscarMinhaClinica(
+            @RequestHeader("X-User-ID") String usuarioIdStr
+    ) {
+        UUID usuarioId = UUID.fromString(usuarioIdStr);
+
+        // Chama o método que retorna apenas UMA clínica
+        List<ClinicaVerificadaDTO> clinicaDto = clinicaService.buscarClinicaDoVeterinarioLogado(usuarioId);
+
+        return ResponseEntity.ok(clinicaDto);
+    }
+
 //    @GetMapping
 //    public ResponseEntity<PerfilCompletoResponse> buscarPerfil(
 //            // Assume-se que você tem algum mecanismo de segurança para pegar o ID do usuário logado

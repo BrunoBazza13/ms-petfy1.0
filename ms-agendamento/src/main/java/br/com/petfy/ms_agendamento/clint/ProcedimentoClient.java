@@ -19,4 +19,7 @@ public interface ProcedimentoClient {
     @GetMapping("/guias/tipo/{guiaId}")
     ResponseEntity<String> getTipoGuia(@PathVariable UUID guiaId);
 
+    @GetMapping("/prontuario/agendamento/{agendamentoId}/guia-id")
+    ResponseEntity<UUID> getGuiaIdByAgendamentoId(@PathVariable UUID agendamentoId);
+
 }

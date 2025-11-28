@@ -60,9 +60,12 @@ public class AgendamentoController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/veterinario/{veterinarioId}")
-    public ResponseEntity<List<AgendamentoVetDto>> listarPorVeterinario(@PathVariable UUID veterinarioId) {
-        var lista = agendamentoService.listarAgendamentosPorVeterinario(veterinarioId);
+    @GetMapping("/veterinario")
+    public ResponseEntity<List<AgendamentoVetDto>> listarPorVeterinario(@RequestHeader("X-User-ID") String usuarioId) {
+
+        UUID veterinarioID = UUID.fromString(usuarioId);
+
+        var lista = agendamentoService.listarAgendamentosPorVeterinario(veterinarioID);
         return ResponseEntity.ok(lista);
     }
 

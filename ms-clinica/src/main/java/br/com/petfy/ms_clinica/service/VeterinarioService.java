@@ -39,7 +39,18 @@ public class VeterinarioService {
 
     public VeterinarioResponseDTO buscarVeterinarioPorId(UUID id){
 
-        Veterinario veterinario = veterinarioRepository.findById(id)
+        Veterinario veterinario = veterinarioRepository.findByUsuarioId(id)  //erro pode estar aqui
+                .orElseThrow(() -> new RuntimeException("veterinairo não encontrada com o ID: " + id));
+
+        // 2. Converte a entidade para o DTO de resposta e o retorna.
+        return new VeterinarioResponseDTO(veterinario);
+
+    }
+
+
+    public VeterinarioResponseDTO buscarVeterinarioPorIdProntuario(UUID id){
+
+        Veterinario veterinario = veterinarioRepository.findById(id)  //erro pode estar aqui
                 .orElseThrow(() -> new RuntimeException("veterinairo não encontrada com o ID: " + id));
 
         // 2. Converte a entidade para o DTO de resposta e o retorna.
