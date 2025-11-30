@@ -71,8 +71,8 @@ public class AuthenticationGatewayFilterFactory extends AbstractGatewayFilterFac
 
                 // 6️⃣ Define quais roles podem acessar cada rota
                 Map<String, List<String>> routeRoles = Map.ofEntries(
-                        entry("/prontuario/veeterinatio", List.of("ADMIN", "VETERINARIO")),
-                        entry("/prontuario/pet", List.of("TUTOR")),
+                        entry("/prontuario/veterinatio", List.of("ADMIN", "VETERINARIO")),
+                        entry("/prontuario/pet", List.of("TUTOR", "ADMIN")),
                         entry("/clinica", List.of("ADMIN")),
                         entry("/agendas/disponibilidade", List.of("TUTOR")),
                         entry("/agendas/horarios", List.of("ADMIN")),
